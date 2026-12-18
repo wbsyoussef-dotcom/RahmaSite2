@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Rahma ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #fff;
+  background: #101b2b;
+}
+
+/* VIDEO BACKGROUND */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* SOFT COLOR OVERLAY */
+.video-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 30, 48, .62),
+    rgba(65, 91, 120, .38),
+    rgba(20, 35, 57, .68)
+  );
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  position: relative;
+  z-index: 3;
+}
+
+.glass-box {
+  width: 100%;
+  max-width: 620px;
+  padding: 32px 24px;
+  border-radius: 25px;
+  background: rgba(30, 48, 69, .52);
+  border: 1px solid rgba(220, 240, 255, .35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .35);
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  z-index: 2;
+  animation: float 7s linear infinite;
+  opacity: .8;
+  pointer-events: none;
+  white-space: nowrap;
+  color: #e7f5ff;
+  text-shadow: 0 0 12px #a9dfff,
+               0 0 24px #ffffff;
+  font-weight: bold;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  20% { opacity: .85; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.small-title {
+  color: #d7edff;
+  letter-spacing: 4px;
+  font-size: 14px;
+  animation: show 1.5s ease both;
+}
+
+h1 {
+  font-size: 36px;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(190, 225, 255, .8);
+  animation: show 1.5s ease both;
+  margin-top: 12px;
+}
+
+h2 {
+  color: #d9edff;
+  font-size: 23px;
+  margin-top: 8px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 2;
+  margin-top: 16px;
+  color: #f0f7ff;
+}
+
+button {
+  margin-top: 25px;
+  padding: 16px 35px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 40px;
+  background: linear-gradient(135deg,#577d9f,#789bb8);
+  color: white;
+  font-size: 19px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.3);
+  cursor: pointer;
+  animation: pulse 2.2s infinite;
+  transition: .3s;
+}
+
+button:hover {
+  background: linear-gradient(135deg,#759bbd,#a5c9e5);
+  transform: scale(1.04);
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.date {
+  color: #c9e5fa;
+  margin-top: 28px;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+}
+
+/* CINEMATIC SCENE */
+#movieScene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(10,20,35,.85);
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#movieScene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: cinemaZoom 8s ease-in-out forwards;
+}
+
+@keyframes cinemaZoom {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1.65); }
+}
+
+#movieCaption {
+  position: absolute;
+  bottom: 12%;
+  width: 90%;
+  text-align: center;
+  color: white;
+  font-size: 22px;
+}
+
+/* LETTER SCREEN */
+#letterScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(12, 27, 44, .65);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  text-align: center;
+}
+
+.letter {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 20px;
+  border: 1px solid rgba(220,240,255,.6);
+  border-radius: 22px;
+  background: rgba(110,145,175,.25);
+  box-shadow: 0 0 35px rgba(180,220,255,.25);
+  animation: letterOpen 1.5s ease both;
+}
+
+@keyframes letterOpen {
+  from {
+    opacity: 0;
+    transform: scale(.5) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+#skipButton {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 12;
+  font-size: 14px;
+  padding: 10px 20px;
+  animation: none;
+}
+
+#transitionFlash {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #dceeff;
+  animation: cinematicFlash 1.8s ease-in-out forwards;
+}
+
+@keyframes cinematicFlash {
+  0% { opacity: 1; }
+  30% { opacity: .95; }
+  55% { opacity: .2; }
+  75% { opacity: .9; }
+  100% { opacity: 0; }
+}
+
+@media(max-width:480px) {
+  h1 { font-size: 29px; }
+  h2 { font-size: 20px; }
+  p { font-size: 16px; }
+  .glass-box { padding: 25px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- YOUR VIDEO BACKGROUND -->
+<video class="bg-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       preload="auto">
+  <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="video-tint"></div>
+
+<!-- INTRO SCREEN -->
+<div class="container" id="intro">
+
+  <div class="glass-box">
+
+    <div class="small-title">
+      A SPECIAL GIFT FOR YOU
+    </div>
+
+    <h1>❤️حاجه بسيطه لRahooomtyyy❤️</h1>
+
+    <h2>My Best Friend Forever</h2>
+
+    <p>
+      بما ان 12/12 عدا واناا عارف اني غلطان ع التأخير الجبار دا   بس طلما اتأخر فنا بعمل حاجه الأغلي الغاليين عندي وانتي عارفه انها مش عوايدي بس حبيت  اعمل مفاجاة احسن واجمد وطبعا مش بعملها الاي حد  فلازم تاخد وقتها  😘🫶🏻
+ وطبعا  مشفتهاش قبل كدا واكيد عارفه ان  Happy Massege دي مش بعملها لاي حد وانتي عارفه مقامك 
+عندي كويس اويي اويي اويي ويلا بقا بلاش رغي كتير  😂♥🤍💞
+      <br><br>
+
+      وبعدين بما اني انشاء الله مهندس برمجيااات وكدا
+      فحبيت اعمل Happy Massege بطريقه مختلفه المراادي
+     بس عليا النعمه طلعت ميتيني اما عملتها وعاارف انها هتعجبك مووت عاوزك بقا توريها لصحابك وقوليلهم الراجل الي يعرف يعملكوا زي دي😂😂😂❤
+
+      <br><br>
+
+      وبصفتي best friend بقا وكدا ومش هحرمك من حااجه
+      فحبيت اقلولك 💞👩‍❤️‍👨
+
+      <br>
+      يلا ي قلبي مستنيا ايه افتحيها يلا 🫣🫶🏻👇🏻
+    </p>
+
+    <button onclick="openGift()">
+      افتحي المفاجأة ❤✨
+    </button>
+
+    <div class="date">
+      MADE ESPECIALLY FOR RAHMA ✨
+    </div>
+
+  </div>
+</div>
+
+<!-- CINEMATIC SCENE -->
+<div id="movieScene">
+
+  <img src="scene.png" alt="مشهد سينمائي">
+
+  <div id="movieCaption">
+    ❤️ A SPECIAL MOMENT FOR YOU
+  </div>
+
+  <button id="skipButton" onclick="showLetter()">
+    كمّلي المفاجأة
+  </button>
+
+</div>
+
+<!-- LETTER SCREEN -->
+<div id="letterScreen">
+
+  <div class="letter">
+
+    <h2>بصي ي رحمه انا عارف ان ما معملت مش هيوصف حبي ليكي والله 👩‍❤️‍👨🫶🏻وما مكتبت مش هيوصف ليكي حاجه من الي جوايا 🫵🏻🫀 فحبيت اعملك المفجأة  البسيطه دي علشان تفرحكك كدا بما ان احنا ف آخر السنه وكدا 💞🤍💗</h2>
+
+    <p>
+      بمناسبة ان احنا ف اخر السنه بقا وطبعا 12/12 الي فات حابب اقولك.. انا كل يوم بحبك عن يوم الي قبله ،حبي ليكي بيزيد في قلبي عمري ما عرفت ابطل احبك عشان انا كل يوم بتمني من ربنا أننا منبعدش عن بعض ابدا ربنا يخليكي ليا يروح قلبي ونفضل سوا العمر كله عشان انا مليش غيرك حرفيا ف الدنيا دي كله ،والله انتي الدنيا بلهفتها ،انتي كل حاجه ليا حرفيا انتي بقيتي حتي مني،ومقدرش استغني عنك ابدا في يوم من الايام ،مقدرش اعيش وانتي مش معايا انا بحبك بجد وبتمني من قلبي نفضل مع بعض ونكمل حياتنا مع بعض منبعدش ابدا ومنتفرقش ابدا مهما حصل ، مهما عدينا بظروف ومشاكل نفسي نفضل سوا ومع بعض ،ومفيش حاجه تقدر تفرقنا ع بعض وانشاء الله مفيش حاجه تقدر تفرقنا عن بعض عشان انا اصلا مليش غيرك في الحياه عمتا ومش هعرف اعيش من غيرك ،وربنا يخليكي ليا يروح قلبي وميحرمنيش منك ابدا يعمري ❤️ .
+ . بحبك أوي بجد ❤️❤️❤️❤️❤️❤️ 🥺
+    </p>
+
+    <h2>12 / 12 🎀</h2>
+
+    <p>
+      From Youssef Mohamed Salem ❤️
+    </p>
+
+  </div>
+
+</div>
+
+<div id="transitionFlash"></div>
+
+<script>
+
+function openGift() {
+
+  document.getElementById("intro").style.display = "none";
+
+  const flash = document.getElementById("transitionFlash");
+
+  flash.style.display = "block";
+
+  setTimeout(() => {
+
+    flash.style.display = "none";
+
+    document.getElementById("letterScreen").style.display = "flex";
+
+  }, 1800);
+
+}
+
+function showLetter() {
+
+  document.getElementById("movieScene").style.display = "none";
+
+  document.getElementById("letterScreen").style.display = "flex";
+
+}
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  const loveMessages = [
+    "❤️",
+    "💕",
+    "💗",
+    "💖",
+    "💘",
+    "🥹❤️",
+    "Best Friend 💞",
+    "My Best Friend ❤️",
+    "Forever Friends 💕",
+    "Love You 💗",
+    "🌹❤️",
+    "🫀✨",
+    "Besties Forever 🫶"
+  ];
+
+  heart.innerHTML = loveMessages[
+    Math.floor(Math.random() * loveMessages.length)
+  ];
+
+  heart.style.left = Math.random() * 85 + "vw";
+
+  heart.style.fontSize = (18 + Math.random() * 15) + "px";
+
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
